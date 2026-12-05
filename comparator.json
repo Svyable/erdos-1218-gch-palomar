@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1218.erdos_1218.variants.pairs_under_GCH",
+    "Erdos1218.erdos_1218.variants.small_cofinality_under_GCH",
+    "Erdos1218.erdos_1218.variants.aleph_omega_under_GCH",
+    "Erdos1218.erdos_1218.variants.aleph_omega_one_under_GCH"
+  ],
+  "definition_names": [
+    "Combinatorics.cardinalPartitionRel",
+    "Erdos1218.targets",
+    "Cardinal.GCH"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

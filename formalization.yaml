@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1218 under GCH: the pair relation and the small-cofinality cases"
+  description: >-
+    Lean 4 formalization of negative partition relations under the generalized
+    continuum hypothesis around Erdős Problem 1218 (β = ω_{ω+1}). It proves the
+    pair relation ℵ_β ↛ (ℵ_β, 3, 3, …)², from the Erdős–Hajnal–Rado theorem
+    ℵ_{ω+1} ↛ (ℵ_{ω+1}, 3, 3, …)² under GCH and a cofinality pull-back, and the
+    triple relation ℵ_{o+1} ↛ (ℵ_o, 4, 4, …)³ for every limit cardinal ℵ_o with
+    cf ℵ_o ≤ ℵ₁, by lexicographic stepping-up, with the instances o = ω and
+    o = ω₁. The open case of Problem 1218, o = ω_{ω+1}, is not resolved.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.LO", "math.CO"]
+  msc2020: ["03E02", "03E05", "03E50", "03B35"]
+
+sources:
+  - title: "Partition relations for cardinal numbers"
+    authors:
+      - "Paul Erdős"
+      - "András Hajnal"
+      - "Richard Rado"
+    id: "EHR65"
+    type: "article"
+    location: "Acta Mathematica Academiae Scientiarum Hungaricae 16 (1965), 93–196, https://doi.org/10.1007/BF01886396"
+    relationship: "formalizes"
+    note: >-
+      Source of the theorem ℵ_{ω+1} ↛ (ℵ_{ω+1}, 3, 3, …)² under GCH, of the
+      stepping-up method, and of the problem. The cofinality pull-back and the
+      small-cofinality cases are standard consequences of these methods; they
+      were not matched to a printed numbered statement.
+    author_endorsement: "n/a"
+  - title: "Unsolved problems in set theory"
+    authors:
+      - "Paul Erdős"
+      - "András Hajnal"
+    id: "ErHa71"
+    type: "article"
+    location: "Axiomatic Set Theory, Proc. Sympos. Pure Math. XIII, Part I (1971), 17–48"
+    relationship: "background"
+    note: "States the problem under GCH as the only one of its type then open."
+    author_endorsement: "n/a"
+  - title: "The Erdős–Hajnal problem list"
+    authors:
+      - "Péter Komjáth"
+    id: "Ko25b"
+    type: "article"
+    location: "Bulletin of Symbolic Logic (2025), 418–461"
+    relationship: "background"
+    note: "Problem 1 there; the problem remains open."
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #1218"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "site maintainer"
+    id: "https://www.erdosproblems.com/1218"
+    type: "web page"
+    location: "https://www.erdosproblems.com/1218"
+    relationship: "background"
+    note: "Problem statement; the related wiki records the reduction through Problems 1167 and 1168."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      The definitions Combinatorics.cardinalPartitionRel, Erdos1218.targets,
+      Cardinal.GCH and CardinalCountableColorRamsey are copied with names and
+      bodies unchanged from FormalConjectures (Apache-2.0) at commit
+      bb735cdbe3209188c92cd643f99e6af43b7b5bfd. The statements follow the
+      style of erdos_1218 there.
+  - id: "https://github.com/Svyable/erdos-1218-palomar"
+    relationship: "builds-on"
+    note: >-
+      The proof development is ported from branch research/1218-gch (commit
+      851a2fb) of that repository, with Erdos1218.cardinalPartitionRel renamed
+      to Combinatorics.cardinalPartitionRel. That repository's main branch holds
+      the separate ZFC entry for Problem 1218.
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/3357"
+    relationship: "adapts"
+    note: >-
+      Ian Qvist's Lean proof of Erdős 1168 under GCH, whose proof idea is the
+      source of Erdos1218GCH/EHR1168.lean. No code is copied.
+
+status:
+  scope: >-
+    Formalized, under GCH and with β = ω_{ω+1}: ℵ_β ↛ (ℵ_β, 3, 3, …)²; and
+    ℵ_{o+1} ↛ (ℵ_o, 4, 4, …)³ for every limit ordinal o with cf ℵ_o ≤ ℵ₁, in
+    particular o = ω and o = ω₁. Not formalized: the case o = β, where
+    cf ℵ_β = ℵ_{ω+1}. That is the open content of Problem 1218.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude"]
+      framework: "n/a"
+      tool_setup: "AI assistant used to draft and repair Lean proofs, checked with Lean and Lake"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The methods are classical (Erdős–Hajnal–Rado). The Lean code was developed
+    with AI assistance from Claude and checked by the Lean kernel and
+    Comparator. The human author chose the statements and audited them against
+    the sources.
+
+fidelity:
+  divergences: >-
+    Partition relations are stated for cardinals in Type 0 with colours indexed
+    by (ω : Ordinal).ToType, following Formal Conjectures. GCH is Formal
+    Conjectures' Cardinal.GCH. "Limit cardinal ℵ_o" is Order.IsSuccLimit o. No
+    other divergences known.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge definitions were checked character for character against
+    Formal Conjectures. No external mathematical review yet.
+
+alignment:
+  namespace: "Erdos1218"
+  statements:
+    - source: "Pair relation at ℵ_β under GCH, from EHR65 via cofinality"
+      lean: "Erdos1218.erdos_1218.variants.pairs_under_GCH"
+      module: "Challenge"
+      status: "proved"
+      note: "ℵ_β ↛ (ℵ_β, 3, 3, …)² with β = ω_{ω+1}."
+    - source: "Stepping-up at small cofinality under GCH"
+      lean: "Erdos1218.erdos_1218.variants.small_cofinality_under_GCH"
+      module: "Challenge"
+      status: "proved"
+      note: "ℵ_{o+1} ↛ (ℵ_o, 4, 4, …)³ when o is a limit and cf ℵ_o ≤ ℵ₁."
+    - source: "Instance o = ω"
+      lean: "Erdos1218.erdos_1218.variants.aleph_omega_under_GCH"
+      module: "Challenge"
+      status: "proved"
+      note: "ℵ_{ω+1} ↛ (ℵ_ω, 4, 4, …)³."
+    - source: "Instance o = ω₁"
+      lean: "Erdos1218.erdos_1218.variants.aleph_omega_one_under_GCH"
+      module: "Challenge"
+      status: "proved"
+      note: "ℵ_{ω₁+1} ↛ (ℵ_{ω₁}, 4, 4, …)³."
+
+acknowledgements: >-
+  Mathlib; Google DeepMind's Formal Conjectures project for the definitions and
+  problem statement; Ian Qvist for the 1168 proof idea; the erdosproblems.com
+  wiki; the Palomar starter template.
