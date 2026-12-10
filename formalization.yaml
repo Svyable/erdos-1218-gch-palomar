@@ -83,6 +83,14 @@ related_formalizations:
       851a2fb) of that repository, with Erdos1218.cardinalPartitionRel renamed
       to Combinatorics.cardinalPartitionRel. That repository's main branch holds
       the separate ZFC entry for Problem 1218.
+  - id: "PALOMAR-2026-12-05-000069"
+    relationship: "other"
+    note: >-
+      Companion Palomar entry, version 1 (Svyable/erdos-1218-palomar at commit
+      251e04670db1149ddab4e1ea00a636d0a2c72d20), which proves the ZFC cases of
+      Problem 1218 and leaves the GCH case open. This entry adds the GCH-side
+      results listed in the scope; it does not resolve the open case either, and
+      it reuses no code from that entry.
   - id: "https://github.com/lefttosolve2/open-math-agents/pull/3357"
     relationship: "adapts"
     note: >-
