@@ -101,13 +101,19 @@ jobs:
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           build: false
+      - name: Add swap for doc-gen4
+        run: |
+          sudo fallocate -l 8G /swapfile-docgen || sudo dd if=/dev/zero of=/swapfile-docgen bs=1M count=8192
+          sudo chmod 600 /swapfile-docgen
+          sudo mkswap /swapfile-docgen
+          sudo swapon /swapfile-docgen
       - name: Build doc-gen4 output
         working-directory: docbuild
         env:
           MATHLIB_NO_CACHE_ON_UPDATE: "1"
           DISABLE_EQUATIONS: "1"
           DOCGEN_SRC: github
-        run: lake build -j 2 Erdos1218GCH:docs
+        run: lake build Erdos1218GCH:docs
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: api-documentation
