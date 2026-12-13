@@ -17,7 +17,7 @@ from the named hypothesis; **open** = no proof known to us.
 | 8 | Instances o=ω, o=ω₁ | as above | **proved** | `variants.aleph_omega[_one]_under_GCH` |
 | 9 | Restricted 1167 step | step ⇒ main; main ⇒ step (under GCH) | **conditional equivalence proved** | `AllVariants.mainStatement_iff_restrictedStep` |
 | 10 | Monotone weakenings | raise first target in lanes 6–7 | **proved** | `AllVariants.*_mono` |
-| 11 | Block/shift lift e→c, prefix_card_le, hzeros transcript | 1168 colouring lift at strong limit; transcript tree ≤2^ρ; zero-clique from hzeros hypothesis | **proved / conditional on hzeros** | erdos-1218-palomar main (post-registration) |
+| 11 | Block/shift lift e→c, prefix_card_le, hzeros transcript | 1168 colouring lift at strong limit; transcript tree ≤2^ρ; zero-clique from hzeros hypothesis | **proved / conditional on hzeros** | erdos-1218-palomar main: prefix_card_le landed PR #13 (b703f04), block/shift PR #15; hzeros characterized in Hzeros.lean |
 | 12 | Strong-limit / GCH core, o=ω_{ω+1} | cf ℵ_β=ℵ_{ω+1}>ℵ₁ escapes lane 7 | **open — the residual** | equivalent to lane 9 step |
 
 ## Residual, exactly
