@@ -9,3 +9,5 @@ public import Erdos1218GCH.GCH1218
 public import Erdos1218GCH.SteppingUp
 public import Erdos1218GCH.SmallCofinality
 public import Erdos1218GCH.Instances
+
+public import Erdos1218GCH.AllVariants
